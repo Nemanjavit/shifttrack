@@ -28,11 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="h-full flex flex-row">
         <SideBar />
-
-        <main className="flex flex-col grow">
+        <div className="flex flex-col flex-1 min-w-0">
           <Header />
-          <div className="flex flex-col flex-1 bg-surface p-6">{children}</div>
-        </main>
+          <main className="flex flex-col grow bg-surface p-6">{children}</main>
+        </div>
       </body>
     </html>
   );

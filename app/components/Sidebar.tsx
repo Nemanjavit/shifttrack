@@ -46,9 +46,9 @@ const SideBar = () => {
             const isActive = navItem.href === pathname;
 
             return (
-              <li className="transition-colors duration-150" key={navItem.href}>
+              <li key={navItem.href}>
                 <Link
-                  className={`flex items-center p-2 w-full  hover:bg-primary/50 rounded-lg ${isActive ? "bg-primary" : ""}`}
+                  className={`flex items-center p-2 w-full  hover:bg-primary/50 rounded-lg transition-colors duration-150 ${isActive ? "bg-primary" : ""}`}
                   href={navItem.href}
                   aria-current={isActive ? "page" : undefined}
                 >
