@@ -7,9 +7,9 @@ import { IoTimeOutline } from "react-icons/io5";
 import { BsCurrencyDollar } from "react-icons/bs";
 import { TbReport } from "react-icons/tb";
 import { IoMdSettings } from "react-icons/io";
-import { IconType } from "react-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { IconType } from "react-icons";
 
 interface NavItem {
   label: string;
@@ -46,12 +46,9 @@ const SideBar = () => {
             const isActive = navItem.href === pathname;
 
             return (
-              <li
-                className={`flex rounded-lg hover:bg-primary/50 transition-all duration-150 ${isActive ? "bg-primary" : ""}`}
-                key={navItem.href}
-              >
+              <li className="transition-colors duration-150" key={navItem.href}>
                 <Link
-                  className="flex items-center  p-2"
+                  className={`flex items-center p-2 w-full  hover:bg-primary/50 rounded-lg ${isActive ? "bg-primary" : ""}`}
                   href={navItem.href}
                   aria-current={isActive ? "page" : undefined}
                 >

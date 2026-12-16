@@ -26,12 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full  antialiased`}
     >
-      <body className="h-full flex flex-row pl-2">
+      <body className="h-full flex flex-row">
         <SideBar />
 
-        <main className="grow flex-col">
+        <main className="flex flex-col grow">
           <Header />
-          {children}
+          <div className="flex flex-col flex-1 bg-surface p-6">{children}</div>
         </main>
       </body>
     </html>
