@@ -1,3 +1,9 @@
+import DashboardHeader from "./components/dashboard/DashboardHeader";
+
 export default function Home() {
-  return <h1 className=" text-black font-bold text-2xl">Dashboard</h1>;
+  return (
+    <div>
+      <DashboardHeader />
+    </div>
+  );
 }
