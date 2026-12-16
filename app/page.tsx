@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <>
-      <h2>Dashboard</h2>
-    </>
+    <div className="h-full p-6 bg-surface text-black font-bold text-2xl">
+      <h1>Dashboard</h1>
+    </div>
   );
 }

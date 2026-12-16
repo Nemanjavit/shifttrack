@@ -2,13 +2,11 @@
 
 import { usePathname } from "next/navigation";
 
-interface HeaderProps {}
-
-const Header: React.FC<HeaderProps> = ({}) => {
+const Header = () => {
   const pathname = usePathname();
 
   return (
-    <header className="bg-white w-full flex justify-between items-center p-1.5">
+    <header className="bg-white w-full flex justify-between items-center h-16 px-6">
       <span className="text-gray-500">
         Workspace /{" "}
         {pathname === "/"
@@ -16,7 +14,7 @@ const Header: React.FC<HeaderProps> = ({}) => {
           : pathname.slice(1).charAt(0).toUpperCase() + pathname.slice(2)}
       </span>
 
-      <div className="bg-primary/20 w-3 h-3 rounded-full flex justify-center items-center">
+      <div className="bg-primary/20 w-12 h-12 rounded-full flex justify-center items-center">
         <span className="text-primary">NV</span>
       </div>
     </header>
