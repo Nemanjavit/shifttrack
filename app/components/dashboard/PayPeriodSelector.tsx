@@ -10,10 +10,18 @@ const PayPeriodSelector = () => {
       </div>
 
       <div className=" text-gray-500">
-        <button className="mr-4 hover:cursor-pointer" type="button">
+        <button
+          aria-label="Previous pay period"
+          className="mr-4 hover:cursor-pointer"
+          type="button"
+        >
           <IoIosArrowBack />
         </button>
-        <button className="hover:cursor-pointer" type="button">
+        <button
+          aria-label="Next pay period"
+          className="hover:cursor-pointer"
+          type="button"
+        >
           <IoIosArrowForward />
         </button>
       </div>
