@@ -9,7 +9,7 @@ export default function Home() {
       <DashboardHeader />
       <PayPeriodSelector />
       <StatGrid />
-      <PayPeriodProgress hoursWorked={64} targetHours={80} />
+      <PayPeriodProgress hoursWorked={80} targetHours={80} />
     </div>
   );
 }
