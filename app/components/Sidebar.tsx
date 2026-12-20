@@ -35,7 +35,7 @@ const SideBar = () => {
         <div className="p-3 bg-primary rounded-lg">
           <FaRegClock size={24} />
         </div>
-        <span className="ml-4">ShiftTrack</span>
+        <span className="ml-4 text-2xl font-bold">ShiftTrack</span>
       </div>
 
       <h2 className="my-8">WORKSPACE</h2>

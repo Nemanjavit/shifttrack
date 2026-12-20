@@ -1,25 +1,28 @@
+import formatDuration from "../utils/formatDuration";
+
 interface PayPeriodProgressProps {
-  hoursWorked: number;
-  targetHours: number;
+  minutesWorked: number;
+  targetMinutes: number;
 }
 
 const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
-  hoursWorked,
-  targetHours,
+  minutesWorked: minutesWorked,
+  targetMinutes: targetMinutes,
 }) => {
-  const progress = targetHours > 0 ? (hoursWorked / targetHours) * 100 : 0;
+  const progress =
+    targetMinutes > 0 ? (minutesWorked / targetMinutes) * 100 : 0;
   const progressWidth = Math.min(100, Math.max(0, progress));
 
-  const getHoursInfo = (hoursWorked: number, targetHours: number) => {
+  const getHoursInfo = (minutesWorked: number, targetMinutes: number) => {
     switch (true) {
-      case targetHours <= 0:
+      case targetMinutes <= 0:
         return "Set your target";
-      case hoursWorked > targetHours:
-        return `${hoursWorked - targetHours} hours above target`;
-      case hoursWorked === targetHours:
+      case minutesWorked > targetMinutes:
+        return `${formatDuration(minutesWorked - targetMinutes)} above target`;
+      case minutesWorked === targetMinutes:
         return "Target reached";
       default:
-        return `${targetHours - hoursWorked} hours remaining`;
+        return `${formatDuration(targetMinutes - minutesWorked)} remaining`;
     }
   };
 
@@ -28,8 +31,8 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
       <div className="flex justify-between items-center">
         <p className="font-semibold text-black">Pay period progress</p>
         <p className={`${progress < 100 ? "text-primary" : "text-success"} `}>
-          {targetHours ? Math.round(progress) : ""}
-          {targetHours > 0 ? "% completed" : "No target set"}
+          {targetMinutes ? Math.round(progress) : ""}
+          {targetMinutes > 0 ? "% completed" : "No target set"}
         </p>
       </div>
       <div
@@ -47,11 +50,11 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
       </div>
       <div className="flex justify-between text-sm text-slate-500">
         <p>
-          {targetHours
-            ? `${hoursWorked} of ${targetHours} hours completed`
-            : `${hoursWorked} hours worked`}
+          {targetMinutes
+            ? `${formatDuration(minutesWorked)} of ${formatDuration(targetMinutes)}  completed`
+            : `${formatDuration(minutesWorked)} worked`}
         </p>
-        <p>{getHoursInfo(hoursWorked, targetHours)}</p>
+        <p>{getHoursInfo(minutesWorked, targetMinutes)}</p>
       </div>
     </div>
   );

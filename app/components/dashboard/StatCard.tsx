@@ -6,6 +6,7 @@ interface StatCardProps {
 
 const StatCard: React.FC<StatCardProps> = ({ stat }) => {
   const Icon = stat.icon;
+
   return (
     <div className="flex flex-col rounded-xl border border-slate-200 p-5 bg-white">
       <div className="flex justify-between items-center">

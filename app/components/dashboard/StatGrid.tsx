@@ -4,36 +4,46 @@ import { CiWallet } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 import type { StatCardType } from "./types";
+import formatDuration from "../utils/formatDuration";
 
-const statistics: StatCardType[] = [
-  {
-    label: "Hours worked",
-    value: "64h",
-    description: "Of 80 target hours",
-    icon: IoTimeOutline,
-  },
-  {
-    label: "Gross earnings",
-    value: "$7,040",
-    description: "Estimated · MXN",
-    icon: CiWallet,
-  },
-  {
-    label: "Hourly rate",
-    value: "$110",
-    description: "L4 Interpreter",
-    icon: FaArrowTrendUp,
-  },
-  {
-    label: "Days worked",
-    value: "8",
-    description: "This pay period",
-    icon: MdOutlineCalendarMonth,
-  },
-];
-const StatGrid = () => {
+interface StateGridProps {
+  minutesWorked: number;
+  targetMinutes: number;
+}
+
+const StateGrid: React.FC<StateGridProps> = ({
+  minutesWorked,
+  targetMinutes,
+}) => {
+  const statistics: StatCardType[] = [
+    {
+      label: "Hours worked",
+      value: formatDuration(minutesWorked),
+      description: `Of ${formatDuration(targetMinutes)} target`,
+      icon: IoTimeOutline,
+    },
+    {
+      label: "Gross earnings",
+      value: "$7,040",
+      description: "Estimated · MXN",
+      icon: CiWallet,
+    },
+    {
+      label: "Hourly rate",
+      value: "$110",
+      description: "L4 Interpreter",
+      icon: FaArrowTrendUp,
+    },
+    {
+      label: "Days worked",
+      value: "8",
+      description: "This pay period",
+      icon: MdOutlineCalendarMonth,
+    },
+  ];
+
   return (
-    <div className="grid   md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
       {statistics.map((stat) => {
         return <StatCard key={stat.label} stat={stat} />;
       })}
@@ -41,4 +51,4 @@ const StatGrid = () => {
   );
 };
 
-export default StatGrid;
+export default StateGrid;
