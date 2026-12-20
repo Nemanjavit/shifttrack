@@ -8,17 +8,18 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
   targetHours,
 }) => {
   const progress = targetHours > 0 ? (hoursWorked / targetHours) * 100 : 0;
+  const progressWidth = Math.min(100, Math.max(0, progress));
 
   const getHoursInfo = (hoursWorked: number, targetHours: number) => {
     switch (true) {
       case targetHours <= 0:
         return "Set your target";
       case hoursWorked > targetHours:
-        return " hours above target";
+        return `${hoursWorked - targetHours} hours above target`;
       case hoursWorked === targetHours:
         return "Target reached";
       default:
-        return " hours remaining";
+        return `${targetHours - hoursWorked} hours remaining`;
     }
   };
 
@@ -31,30 +32,26 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
           {targetHours > 0 ? "% completed" : "No target set"}
         </p>
       </div>
-      <div className="w-full h-2.5 rounded-full  bg-primary/10 ">
+      <div
+        role="progressbar"
+        aria-label="Pay period progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={progressWidth}
+        className="w-full h-2.5 rounded-full  bg-primary/10 "
+      >
         <div
-          role="progressbar"
-          style={{
-            width: `${progress < 100 ? Math.max(0, progress) : Math.min(100, progress)}%`,
-          }}
-          className={`h-2  ${progress < 100 ? "bg-primary" : "bg-success"}  rounded-sm `}
+          style={{ width: `${progressWidth}%` }}
+          className={`h-2.5  ${progress < 100 ? "bg-primary" : "bg-success"}  rounded-full `}
         ></div>
       </div>
       <div className="flex justify-between text-sm text-slate-500">
         <p>
-          {hoursWorked ? hoursWorked : ""}{" "}
-          {hoursWorked && targetHours ? "of" : ""}{" "}
-          {targetHours ? targetHours : ""} hours
-          {targetHours ? " completed" : " worked"}
-        </p>
-        <p>
           {targetHours
-            ? Math.abs(targetHours - hoursWorked)
-              ? Math.abs(targetHours - hoursWorked)
-              : ""
-            : ""}
-          {getHoursInfo(hoursWorked, targetHours)}
+            ? `${hoursWorked} of ${targetHours} hours completed`
+            : `${hoursWorked} hours worked`}
         </p>
+        <p>{getHoursInfo(hoursWorked, targetHours)}</p>
       </div>
     </div>
   );
