@@ -8,6 +8,14 @@ export default function Home() {
   const minutesWorked = 3840;
   const targetMinutes = 4800;
 
+  const weeklyShifts = [
+    { date: "2026-12-07", minutes: 480 },
+    { date: "2026-12-08", minutes: 450 },
+    { date: "2026-12-09", minutes: 465 },
+    { date: "2026-12-10", minutes: 480 },
+    { date: "2026-12-11", minutes: 420 },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <DashboardHeader />
