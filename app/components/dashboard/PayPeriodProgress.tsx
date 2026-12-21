@@ -54,7 +54,7 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
       <div className="flex justify-between text-sm text-slate-500">
         <p>
           {targetMinutes
-            ? `${formatDuration(minutesWorked)} of ${formatDuration(targetMinutes)}  completed`
+            ? `${formatDuration(minutesWorked)} of ${formatDuration(targetMinutes)} completed`
             : `${formatDuration(minutesWorked)} worked`}
         </p>
         <p>{getProgressMessage(minutesWorked, targetMinutes)}</p>

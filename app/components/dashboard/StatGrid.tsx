@@ -11,7 +11,7 @@ interface StateGridProps {
   targetMinutes: number;
 }
 
-const StateGrid: React.FC<StateGridProps> = ({
+const StatGrid: React.FC<StateGridProps> = ({
   minutesWorked,
   targetMinutes,
 }) => {
@@ -19,7 +19,10 @@ const StateGrid: React.FC<StateGridProps> = ({
     {
       label: "Hours worked",
       value: formatDuration(minutesWorked),
-      description: `Of ${formatDuration(targetMinutes)} target`,
+      description:
+        targetMinutes > 0
+          ? `Of ${formatDuration(targetMinutes)} target`
+          : "No target set",
       icon: IoTimeOutline,
     },
     {
@@ -51,4 +54,4 @@ const StateGrid: React.FC<StateGridProps> = ({
   );
 };
 
-export default StateGrid;
+export default StatGrid;
