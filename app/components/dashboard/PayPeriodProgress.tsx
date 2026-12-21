@@ -1,4 +1,4 @@
-import formatDuration from "../utils/formatDuration";
+import formatDuration from "../../utils/formatDuration";
 
 interface PayPeriodProgressProps {
   minutesWorked: number;
@@ -6,14 +6,17 @@ interface PayPeriodProgressProps {
 }
 
 const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
-  minutesWorked: minutesWorked,
-  targetMinutes: targetMinutes,
+  minutesWorked,
+  targetMinutes,
 }) => {
   const progress =
     targetMinutes > 0 ? (minutesWorked / targetMinutes) * 100 : 0;
   const progressWidth = Math.min(100, Math.max(0, progress));
 
-  const getHoursInfo = (minutesWorked: number, targetMinutes: number) => {
+  const displayedProgress =
+    progress < 100 ? Math.min(99, Math.round(progress)) : Math.round(progress);
+
+  const getProgressMessage = (minutesWorked: number, targetMinutes: number) => {
     switch (true) {
       case targetMinutes <= 0:
         return "Set your target";
@@ -31,7 +34,7 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
       <div className="flex justify-between items-center">
         <p className="font-semibold text-black">Pay period progress</p>
         <p className={`${progress < 100 ? "text-primary" : "text-success"} `}>
-          {targetMinutes ? Math.round(progress) : ""}
+          {targetMinutes ? displayedProgress : ""}
           {targetMinutes > 0 ? "% completed" : "No target set"}
         </p>
       </div>
@@ -54,7 +57,7 @@ const PayPeriodProgress: React.FC<PayPeriodProgressProps> = ({
             ? `${formatDuration(minutesWorked)} of ${formatDuration(targetMinutes)}  completed`
             : `${formatDuration(minutesWorked)} worked`}
         </p>
-        <p>{getHoursInfo(minutesWorked, targetMinutes)}</p>
+        <p>{getProgressMessage(minutesWorked, targetMinutes)}</p>
       </div>
     </div>
   );

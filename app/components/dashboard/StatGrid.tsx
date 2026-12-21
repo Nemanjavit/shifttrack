@@ -4,7 +4,7 @@ import { CiWallet } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 import type { StatCardType } from "./types";
-import formatDuration from "../utils/formatDuration";
+import formatDuration from "../../utils/formatDuration";
 
 interface StateGridProps {
   minutesWorked: number;
