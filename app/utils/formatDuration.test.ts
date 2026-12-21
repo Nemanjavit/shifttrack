@@ -1,29 +1,16 @@
 import formatDuration from "./formatDuration";
 
-test("formats 0 as 0h", () => {
-  expect(formatDuration(0)).toBe("0h");
-});
-
-test("formats 1 as 1m", () => {
-  expect(formatDuration(1)).toBe("1m");
-});
-
-test("formats 59 as 59m", () => {
-  expect(formatDuration(59)).toBe("59m");
-});
-
-test("formats 60 as 1h", () => {
-  expect(formatDuration(60)).toBe("1h");
-});
-
-test("formats 61 as 1h 1m", () => {
-  expect(formatDuration(61)).toBe("1h 1m");
-});
-
-test("formats 90 as 1h 30m", () => {
-  expect(formatDuration(90)).toBe("1h 30m");
-});
-
-test("formats 4800 as 80h", () => {
-  expect(formatDuration(4800)).toBe("80h");
+describe("test time converting from minutes to h and min", () => {
+  test.each([
+    [0, "0h"],
+    [1, "1m"],
+    [59, "59m"],
+    [60, "1h"],
+    [61, "1h 1m"],
+    [90, "1h 30m"],
+    [120, "2h"],
+    [5800, "96h 40m"],
+  ])("formats %i minutes as %s", (minutes, expected) => {
+    expect(formatDuration(minutes)).toBe(expected);
+  });
 });
