@@ -98,8 +98,8 @@ const testCases: TestCaseType[] = [
     input: {
       shifts: [
         { date: "2026-12-07", minutes: 480 },
-        { date: "2026-12-07", minutes: 20 },
         { date: "2026-12-08", minutes: 450 },
+        { date: "2026-12-07", minutes: 20 },
         { date: "2026-12-09", minutes: 465 },
         { date: "2026-12-10", minutes: 480 },
         { date: "2026-12-11", minutes: 420 },
@@ -148,8 +148,8 @@ const testCases: TestCaseType[] = [
         { date: "2026-12-30", minutes: 465 },
         { date: "2026-12-31", minutes: 480 },
         { date: "2027-01-01", minutes: 420 },
-        { date: "2027-02-02", minutes: 20 },
-        { date: "2027-02-03", minutes: 20 },
+        { date: "2027-01-02", minutes: 20 },
+        { date: "2027-01-03", minutes: 20 },
       ],
       startDate: "2026-12-28",
     },
@@ -159,8 +159,8 @@ const testCases: TestCaseType[] = [
       { day: "Wed", minutes: 465 },
       { day: "Thu", minutes: 480 },
       { day: "Fri", minutes: 420 },
-      { day: "Sat", minutes: 0 },
-      { day: "Sun", minutes: 0 },
+      { day: "Sat", minutes: 20 },
+      { day: "Sun", minutes: 20 },
     ],
   },
 ];

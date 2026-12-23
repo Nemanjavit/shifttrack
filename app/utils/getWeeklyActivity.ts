@@ -38,11 +38,11 @@ const getWeeklyActivity = (
     workDates.set(addDays(startDate, i), i);
   });
 
-  shifts.forEach((element) => {
-    const dayToUpdate = workDates.get(element.date);
+  shifts.forEach((shift) => {
+    const dayToUpdate = workDates.get(shift.date);
 
-    if (dayToUpdate !== undefined && weeklyActivity[dayToUpdate]) {
-      weeklyActivity[dayToUpdate].minutes += element.minutes;
+    if (dayToUpdate !== undefined) {
+      weeklyActivity[dayToUpdate].minutes += shift.minutes;
     }
   });
 
