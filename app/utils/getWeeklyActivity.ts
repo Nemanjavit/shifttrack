@@ -21,33 +21,27 @@ const addDays = (dateStr: string, numberOfDays: number) => {
   return [nextYear, nextMonth, nextDay].join("-");
 };
 
-const getWeeklyActivity = (shifts: ShiftType[], startDate: string) => {
-  if (!startDate) return;
-
-  let weeklyActivity = [
-    { day: "Mon", minutes: 0 },
-    { day: "Tue", minutes: 0 },
-    { day: "Wed", minutes: 0 },
-    { day: "Thu", minutes: 0 },
-    { day: "Fri", minutes: 0 },
-    { day: "Sat", minutes: 0 },
-    { day: "Sun", minutes: 0 },
-  ];
+const getWeeklyActivity = (
+  shifts: ShiftType[],
+  startDate: string,
+): DateSummary[] => {
   const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const workDates = new Map();
-  let endDate = addDays(startDate, 7);
+  const workDates = new Map<string, number>();
 
-  const workWeek = shifts.filter(
-    (shift) => shift.date >= startDate && shift.date < endDate,
-  );
+  const weeklyActivity = weekDays.map((weekDay) => {
+    return { day: weekDay, minutes: 0 };
+  });
+
+  if (!startDate) return weeklyActivity;
 
   weekDays.forEach((day, i) => {
     workDates.set(addDays(startDate, i), i);
   });
 
   shifts.forEach((element) => {
-    let dayToUpdate = workDates.get(element.date);
-    if (weeklyActivity[dayToUpdate]) {
+    const dayToUpdate = workDates.get(element.date);
+
+    if (dayToUpdate !== undefined && weeklyActivity[dayToUpdate]) {
       weeklyActivity[dayToUpdate].minutes += element.minutes;
     }
   });

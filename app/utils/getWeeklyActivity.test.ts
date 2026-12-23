@@ -143,14 +143,15 @@ const testCases: TestCaseType[] = [
     description: "Week crossing into another year",
     input: {
       shifts: [
-        { date: "2026-12-27", minutes: 480 },
-        { date: "2026-12-28", minutes: 450 },
-        { date: "2026-12-29", minutes: 465 },
-        { date: "2026-12-30", minutes: 480 },
-        { date: "2026-12-31", minutes: 420 },
-        { date: "2026-12-01", minutes: 20 },
+        { date: "2026-12-28", minutes: 480 },
+        { date: "2026-12-29", minutes: 450 },
+        { date: "2026-12-30", minutes: 465 },
+        { date: "2026-12-31", minutes: 480 },
+        { date: "2027-01-01", minutes: 420 },
+        { date: "2027-02-02", minutes: 20 },
+        { date: "2027-02-03", minutes: 20 },
       ],
-      startDate: "2026-12-27",
+      startDate: "2026-12-28",
     },
     expected: [
       { day: "Mon", minutes: 480 },
@@ -173,9 +174,9 @@ describe("getWeeklyActivity", () => {
   test("does not mutate the original shifts array", () => {
     const shifts = [
       { date: "2026-12-07", minutes: 480 },
-      { date: "2026-12-08", minutes: 450 },
+      { date: "2026-12-10", minutes: 450 },
       { date: "2026-12-09", minutes: 465 },
-      { date: "2026-12-10", minutes: 480 },
+      { date: "2026-12-08", minutes: 480 },
       { date: "2026-12-11", minutes: 420 },
     ];
     const originalShifts = shifts.map((shift) => ({ ...shift }));
